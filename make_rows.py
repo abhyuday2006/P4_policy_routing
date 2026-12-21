@@ -12,6 +12,7 @@ ROWS = {
            ("10.0.4.4", "08:00:00:00:04:44", 1)],  # to h4
 }
 # switch: [(priority, in port, destination IP, TCP port, next MAC, output port), ...]
+# used for exceptions going to the same destination, differentiated service 
 POLICY = {
     "s1": [(10, 1, "10.0.4.4", 80, "08:00:00:00:02:00", 2)],  # web via B
 }
@@ -33,7 +34,7 @@ for switch, rows in ROWS.items():
                         "action_name": "MyIngress.ipv4_forward",
                         "action_params": {"dstAddr": mac, "port": port}})
  
-   config = {"target": "bmv2",
+    config = {"target": "bmv2",
               "p4info": "build/sdx.p4.p4info.txtpb",
               "bmv2_json": "build/sdx.json",
               "table_entries": entries}

@@ -1,0 +1,44 @@
+import sys
+
+sys.path.append("../../utils")
+import p4runtime_lib.bmv2
+import p4runtime_lib.helper
+from p4runtime_lib.switch import ShutdownAllSwitchConnections
+
+NETWORK = {2: "B", 3: "C"}          # s1's output port -> which network
+
+
+def number(raw):
+    return int.from_bytes(raw, "big")
+
+
+def show(p4info, s1):
+    """Ask s1 which rows are in its policy table right now."""
+    table_id = p4info.get_tables_id("MyIngress.policy")
+    count = 0
+    for response in s1.ReadTableEntries(table_id):
+        for entity in response.entities:
+            row = entity.table_entry
+            match = {}
+            for m in row.match:
+                name = p4info.get_match_field_name("MyIngress.policy", m.field_id)
+                match[name] = number(m.ternary.value)
+            params = {}
+            for p in row.action.action.params:
+                name = p4info.get_action_param_name("MyIngress.ipv4_forward", p.param_id)
+                params[name] = number(p.value)
+            print("TCP port", match["hdr.tcp.dstPort"],
+                  "-> network", NETWORK[params["port"]],
+                  "(priority", str(row.priority) + ")")
+            count += 1
+    if count == 0:
+        print("policy table is empty")
+
+
+p4info = p4runtime_lib.helper.P4InfoHelper("build/sdx.p4.p4info.txtpb")
+s1 = p4runtime_lib.bmv2.Bmv2SwitchConnection(
+    name="s1", address="127.0.0.1:50051", device_id=0)
+s1.MasterArbitrationUpdate()        # "I'm the controller in charge"
+
+show(p4info, s1)
+ShutdownAllSwitchConnections()

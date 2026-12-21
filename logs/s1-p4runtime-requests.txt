@@ -1,10 +1,10 @@
 
-[2026-12-19 13:49:25.703] /p4.v1.P4Runtime/SetForwardingPipelineConfig
+[2026-12-21 15:08:55.890] /p4.v1.P4Runtime/SetForwardingPipelineConfig
 ---
-Message too long (28630 bytes)! Skipping log...
+Message too long (29570 bytes)! Skipping log...
 ---
 
-[2026-12-19 13:49:25.712] /p4.v1.P4Runtime/Write
+[2026-12-21 15:08:55.901] /p4.v1.P4Runtime/Write
 ---
 election_id {
   low: 1
@@ -25,7 +25,7 @@ updates {
 }
 ---
 
-[2026-12-19 13:49:25.713] /p4.v1.P4Runtime/Write
+[2026-12-21 15:08:55.902] /p4.v1.P4Runtime/Write
 ---
 election_id {
   low: 1
@@ -60,7 +60,7 @@ updates {
 }
 ---
 
-[2026-12-19 13:49:25.714] /p4.v1.P4Runtime/Write
+[2026-12-21 15:08:55.903] /p4.v1.P4Runtime/Write
 ---
 election_id {
   low: 1
@@ -90,6 +90,56 @@ updates {
           }
         }
       }
+    }
+  }
+}
+---
+
+[2026-12-21 15:08:55.903] /p4.v1.P4Runtime/Write
+---
+election_id {
+  low: 1
+}
+updates {
+  type: INSERT
+  entity {
+    table_entry {
+      table_id: 37701781
+      match {
+        field_id: 1
+        ternary {
+          value: "\000\001"
+          mask: "\001\377"
+        }
+      }
+      match {
+        field_id: 2
+        ternary {
+          value: "\n\000\004\004"
+          mask: "\377\377\377\377"
+        }
+      }
+      match {
+        field_id: 3
+        ternary {
+          value: "\000P"
+          mask: "\377\377"
+        }
+      }
+      action {
+        action {
+          action_id: 28792405
+          params {
+            param_id: 1
+            value: "\010\000\000\000\002\000"
+          }
+          params {
+            param_id: 2
+            value: "\000\002"
+          }
+        }
+      }
+      priority: 10
     }
   }
 }

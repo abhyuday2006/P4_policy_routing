@@ -36,6 +36,29 @@
         "dstAddr": "08:00:00:00:03:00",
         "port": 3
       }
+    },
+    {
+      "table": "MyIngress.policy",
+      "priority": 10,
+      "match": {
+        "standard_metadata.ingress_port": [
+          1,
+          511
+        ],
+        "hdr.ipv4.dstAddr": [
+          "10.0.4.4",
+          "255.255.255.255"
+        ],
+        "hdr.tcp.dstPort": [
+          80,
+          65535
+        ]
+      },
+      "action_name": "MyIngress.ipv4_forward",
+      "action_params": {
+        "dstAddr": "08:00:00:00:02:00",
+        "port": 2
+      }
     }
   ]
 }

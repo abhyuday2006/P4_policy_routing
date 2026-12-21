@@ -185,6 +185,41 @@
           ],
           "transitions" : [
             {
+              "type" : "hexstr",
+              "value" : "0x06",
+              "mask" : null,
+              "next_state" : "parse_tcp"
+            },
+            {
+              "type" : "default",
+              "value" : null,
+              "mask" : null,
+              "next_state" : null
+            }
+          ],
+          "transition_key" : [
+            {
+              "type" : "field",
+              "value" : ["ipv4", "protocol"]
+            }
+          ]
+        },
+        {
+          "name" : "parse_tcp",
+          "id" : 2,
+          "parser_ops" : [
+            {
+              "parameters" : [
+                {
+                  "type" : "regular",
+                  "value" : "tcp"
+                }
+              ],
+              "op" : "extract"
+            }
+          ],
+          "transitions" : [
+            {
               "type" : "default",
               "value" : null,
               "mask" : null,
@@ -203,11 +238,11 @@
       "id" : 0,
       "source_info" : {
         "filename" : "sdx.p4",
-        "line" : 226,
+        "line" : 233,
         "column" : 8,
         "source_fragment" : "MyDeparser"
       },
-      "order" : ["ethernet", "ipv4"],
+      "order" : ["ethernet", "ipv4", "tcp"],
       "primitives" : []
     }
   ],
@@ -220,7 +255,7 @@
       "id" : 0,
       "source_info" : {
         "filename" : "sdx.p4",
-        "line" : 202,
+        "line" : 209,
         "column" : 8,
         "source_fragment" : "update_checksum( ..."
       },
@@ -302,7 +337,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 116,
+            "line" : 123,
             "column" : 8,
             "source_fragment" : "mark_to_drop(standard_metadata)"
           }
@@ -324,7 +359,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 116,
+            "line" : 123,
             "column" : 8,
             "source_fragment" : "mark_to_drop(standard_metadata)"
           }
@@ -359,7 +394,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 136,
+            "line" : 143,
             "column" : 8,
             "source_fragment" : "standard_metadata.egress_spec = port"
           }
@@ -378,7 +413,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 137,
+            "line" : 144,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.srcAddr = hdr.ethernet.dstAddr"
           }
@@ -397,7 +432,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 138,
+            "line" : 145,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.dstAddr = dstAddr"
           }
@@ -439,7 +474,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 139,
+            "line" : 146,
             "column" : 8,
             "source_fragment" : "hdr.ipv4.ttl = hdr.ipv4.ttl - 1"
           }
@@ -474,7 +509,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 136,
+            "line" : 143,
             "column" : 8,
             "source_fragment" : "standard_metadata.egress_spec = port"
           }
@@ -493,7 +528,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 137,
+            "line" : 144,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.srcAddr = hdr.ethernet.dstAddr"
           }
@@ -512,7 +547,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 138,
+            "line" : 145,
             "column" : 8,
             "source_fragment" : "hdr.ethernet.dstAddr = dstAddr"
           }
@@ -554,7 +589,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 139,
+            "line" : 146,
             "column" : 8,
             "source_fragment" : "hdr.ipv4.ttl = hdr.ipv4.ttl - 1"
           }
@@ -562,7 +597,7 @@
       ]
     },
     {
-      "name" : "sdx176",
+      "name" : "sdx183",
       "id" : 6,
       "runtime_data" : [],
       "primitives" : [
@@ -590,7 +625,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 176,
+            "line" : 183,
             "column" : 42,
             "source_fragment" : "by_policy = true"
           }
@@ -598,7 +633,7 @@
       ]
     },
     {
-      "name" : "sdx174",
+      "name" : "sdx181",
       "id" : 7,
       "runtime_data" : [],
       "primitives" : [
@@ -626,7 +661,7 @@
           ],
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 174,
+            "line" : 181,
             "column" : 17,
             "source_fragment" : "by_policy = false"
           }
@@ -640,18 +675,18 @@
       "id" : 0,
       "source_info" : {
         "filename" : "sdx.p4",
-        "line" : 111,
+        "line" : 118,
         "column" : 8,
         "source_fragment" : "MyIngress"
       },
       "init_table" : "node_2",
       "tables" : [
         {
-          "name" : "tbl_sdx174",
+          "name" : "tbl_sdx181",
           "id" : 0,
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 174,
+            "line" : 181,
             "column" : 17,
             "source_fragment" : "by_policy"
           },
@@ -663,10 +698,10 @@
           "support_timeout" : false,
           "direct_meters" : null,
           "action_ids" : [7],
-          "actions" : ["sdx174"],
+          "actions" : ["sdx181"],
           "base_default_next" : "node_4",
           "next_tables" : {
-            "sdx174" : "node_4"
+            "sdx181" : "node_4"
           },
           "default_entry" : {
             "action_id" : 7,
@@ -680,7 +715,7 @@
           "id" : 1,
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 161,
+            "line" : 168,
             "column" : 10,
             "source_fragment" : "policy"
           },
@@ -714,7 +749,7 @@
           "actions" : ["MyIngress.ipv4_forward", "MyIngress.drop", "NoAction"],
           "base_default_next" : null,
           "next_tables" : {
-            "__HIT__" : "tbl_sdx176",
+            "__HIT__" : "tbl_sdx183",
             "__MISS__" : "node_7"
           },
           "default_entry" : {
@@ -725,11 +760,11 @@
           }
         },
         {
-          "name" : "tbl_sdx176",
+          "name" : "tbl_sdx183",
           "id" : 2,
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 176,
+            "line" : 183,
             "column" : 52,
             "source_fragment" : "="
           },
@@ -741,10 +776,10 @@
           "support_timeout" : false,
           "direct_meters" : null,
           "action_ids" : [6],
-          "actions" : ["sdx176"],
+          "actions" : ["sdx183"],
           "base_default_next" : "node_7",
           "next_tables" : {
-            "sdx176" : "node_7"
+            "sdx183" : "node_7"
           },
           "default_entry" : {
             "action_id" : 6,
@@ -758,7 +793,7 @@
           "id" : 3,
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 148,
+            "line" : 155,
             "column" : 10,
             "source_fragment" : "ipv4_lpm"
           },
@@ -799,7 +834,7 @@
           "id" : 0,
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 173,
+            "line" : 180,
             "column" : 12,
             "source_fragment" : "hdr.ipv4.isValid()"
           },
@@ -815,14 +850,14 @@
             }
           },
           "false_next" : null,
-          "true_next" : "tbl_sdx174"
+          "true_next" : "tbl_sdx181"
         },
         {
           "name" : "node_4",
           "id" : 1,
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 175,
+            "line" : 182,
             "column" : 16,
             "source_fragment" : "hdr.tcp.isValid()"
           },
@@ -845,7 +880,7 @@
           "id" : 2,
           "source_info" : {
             "filename" : "sdx.p4",
-            "line" : 178,
+            "line" : 185,
             "column" : 17,
             "source_fragment" : "by_policy"
           },
@@ -870,7 +905,7 @@
       "id" : 1,
       "source_info" : {
         "filename" : "sdx.p4",
-        "line" : 189,
+        "line" : 196,
         "column" : 8,
         "source_fragment" : "MyEgress"
       },
@@ -886,7 +921,7 @@
       "id" : 0,
       "source_info" : {
         "filename" : "sdx.p4",
-        "line" : 202,
+        "line" : 209,
         "column" : 8,
         "source_fragment" : "update_checksum( ..."
       },
