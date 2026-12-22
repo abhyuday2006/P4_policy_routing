@@ -1,4 +1,6 @@
 import sys
+import time
+import statistics
 
 sys.path.append("../../utils")
 import p4runtime_lib.bmv2
@@ -52,7 +54,7 @@ def web_row(p4info, network):
         priority=10)
 
 
-def set_web(p4info, s1, network):
+def set_web(p4info, s1, network,quiet=False):
     """Change the existing web row in one step (MODIFY)."""
     request = p4runtime_pb2.WriteRequest()
     request.device_id = s1.device_id
@@ -61,8 +63,31 @@ def set_web(p4info, s1, network):
     update.type = p4runtime_pb2.Update.MODIFY
     update.entity.table_entry.CopyFrom(web_row(p4info, network))
     s1.client_stub.Write(request)
-    print("web traffic now goes via", network)
+    if not quiet:
+    	print("web traffic now goes via", network)
 
+def bench(p4info, s1, runs=50):
+    """Flip the web rule B <-> C many times and time each change."""
+    times = []
+    for i in range(runs + 1):
+        network = "C" if i % 2 == 0 else "B"
+        start = time.perf_counter()
+        set_web(p4info, s1, network, quiet=True)
+        times.append((time.perf_counter() - start) * 1000)
+    times = times[1:]                      # drop the first, warm-up run
+    set_web(p4info, s1, "B", quiet=True)   # leave web on B, as before
+
+    with open("results.csv", "w") as f:
+        f.write("run,ms\n")
+        for i, ms in enumerate(times, 1):
+            f.write("%d,%.3f\n" % (i, ms))
+
+    p95 = statistics.quantiles(times, n=20)[18]
+    print("runs:   ", len(times))
+    print("median: %.2f ms" % statistics.median(times))
+    print("p95:    %.2f ms" % p95)
+    print("max:    %.2f ms" % max(times))
+    print("saved results.csv")
 
 p4info = p4runtime_lib.helper.P4InfoHelper("build/sdx.p4.p4info.txtpb")
 s1 = p4runtime_lib.bmv2.Bmv2SwitchConnection(
@@ -71,6 +96,9 @@ s1.MasterArbitrationUpdate()        # "I'm the controller in charge"
 
 if len(sys.argv) == 3 and sys.argv[1] == "web":
     set_web(p4info, s1, sys.argv[2].upper())
+
+if len(sys.argv) == 2 and sys.argv[1] == "bench":
+    bench(p4info, s1)
 
 show(p4info, s1)
 ShutdownAllSwitchConnections()
