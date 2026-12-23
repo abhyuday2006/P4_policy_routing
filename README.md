@@ -106,15 +106,3 @@ Time for the controller to change the web rule on the running switch, measured f
 - The policy table holds one entry. Larger tables may behave differently.
 - It measures when the switch accepts the change, not when packets start taking the new path.
 
-## What is mine and what is not
-
-- **From p4lang/tutorials:** the VM, the build and run scripts (`utils/`), the P4Runtime helper library, and the starting point for `sdx.p4` (the `basic` exercise, which I completed first).
-- **Written for this project:** the topology, the TCP parsing, the `policy` table and its use before `ipv4_lpm`, the table entries, `controller.py`, the benchmark and the plot.
-- I used an AI assistant to learn the concepts and to help write and debug the code. I have worked through and can explain each part.
-
-## Possible next steps
-
-- **Automatic failover:** watch the state of s1's port to B and `MODIFY` the web rule to C when it goes down, then measure the outage seen by a running flow.
-- Measure the time until traffic actually moves, not just until the switch accepts the rule.
-- More than one policy, and policies spanning several switches.
-- Detect silent failures with probe packets instead of relying on port state
